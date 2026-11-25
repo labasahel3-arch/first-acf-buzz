@@ -1,69 +1,144 @@
-import Image from "next/image";
+"use client";
+
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen bg-[#f7f5ef] text-[#14213d]">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-6 py-8">
+
+        {/* Header */}
+        <header className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-black tracking-[0.25em]">
+              FIRST
+            </h1>
+            <p className="mt-1 text-sm text-[#667085]">
+              Blind test • Quiz • Équipes
+            </p>
+          </div>
+
+          <div className="rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-sm">
+            ACF BUZZ
+          </div>
+        </header>
+
+        {/* Hero */}
+        <section className="flex flex-1 items-center justify-center py-16">
+          <div className="w-full max-w-4xl text-center">
+
+            <div className="mb-6 inline-flex rounded-full bg-[#14213d] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white">
+              Le jeu commence ici
+            </div>
+
+            <h2 className="text-5xl font-black tracking-tight sm:text-7xl">
+              Qui sera le
+              <span className="block text-[#e63946]">
+                FIRST ?
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-[#667085] sm:text-lg">
+              Une plateforme simple et rapide pour organiser vos blind tests,
+              quiz et jeux en équipe.
+            </p>
+
+            {/* Actions */}
+            <div className="mx-auto mt-10 grid max-w-2xl gap-4 sm:grid-cols-2">
+
+              {/* Organisateur */}
+              <button
+                type="button"
+                onClick={() => router.push("/organisateur")}
+                className="group rounded-2xl bg-[#14213d] p-6 text-left text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-2xl">
+                  🎤
+                </div>
+
+                <h3 className="text-xl font-bold">
+                  Espace organisateur
+                </h3>
+
+                <p className="mt-2 text-sm leading-6 text-white/70">
+                  Créer une partie, gérer les équipes, les manches et les
+                  scores.
+                </p>
+
+                <div className="mt-5 text-sm font-bold text-white">
+                  Accéder →
+                </div>
+              </button>
+
+              {/* Participant */}
+              <button
+                type="button"
+                className="group rounded-2xl border border-black/5 bg-white p-6 text-left shadow-lg transition hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f7f5ef] text-2xl">
+                  📱
+                </div>
+
+                <h3 className="text-xl font-bold">
+                  Rejoindre une équipe
+                </h3>
+
+                <p className="mt-2 text-sm leading-6 text-[#667085]">
+                  Scannez le QR code de votre équipe et préparez-vous à buzzer.
+                </p>
+
+                <div className="mt-5 text-sm font-bold text-[#14213d]">
+                  Rejoindre →
+                </div>
+              </button>
+
+            </div>
+
+            {/* Features */}
+            <div className="mt-12 grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
+
+              <div className="rounded-2xl bg-white p-5 shadow-sm">
+                <div className="text-2xl">⚡</div>
+                <h4 className="mt-3 font-bold">
+                  Rapide
+                </h4>
+                <p className="mt-1 text-sm leading-5 text-[#667085]">
+                  Le premier buzz est enregistré instantanément.
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-white p-5 shadow-sm">
+                <div className="text-2xl">📲</div>
+                <h4 className="mt-3 font-bold">
+                  Sans installation
+                </h4>
+                <p className="mt-1 text-sm leading-5 text-[#667085]">
+                  Les participants jouent directement depuis leur téléphone.
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-white p-5 shadow-sm">
+                <div className="text-2xl">🏆</div>
+                <h4 className="mt-3 font-bold">
+                  En direct
+                </h4>
+                <p className="mt-1 text-sm leading-5 text-[#667085]">
+                  L'organisateur suit les buzz et les scores en temps réel.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="border-t border-black/5 pt-5 text-center text-xs text-[#667085]">
+          FIRST — Une application ACF BUZZ
+        </footer>
+
+      </div>
+    </main>
   );
 }

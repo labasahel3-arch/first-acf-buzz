@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { supabase } from "@/lib2/supabase";
 
@@ -17,7 +17,7 @@ type Round = {
   current_question: string | null;
 };
 
-export default function Participant() {
+function ParticipantContent() {
   const searchParams = useSearchParams();
   const teamCode = searchParams.get("team");
 
@@ -280,5 +280,21 @@ export default function Participant() {
 
       </div>
     </main>
+  );
+}
+
+export default function Participant() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#f7f5ef] text-[#14213d]">
+          <p className="text-sm font-semibold">
+            Chargement de FIRST...
+          </p>
+        </main>
+      }
+    >
+      <ParticipantContent />
+    </Suspense>
   );
 }
